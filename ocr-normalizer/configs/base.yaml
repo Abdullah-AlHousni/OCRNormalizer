@@ -1,0 +1,46 @@
+seed: 42
+
+paths:
+  data_dir: data/processed
+  runs_dir: runs
+  run_name: byt5-small-baseline
+  data_report: runs/data_report.json
+
+data:
+  dataset_name: PleIAs/Post-OCR-Correction
+  source_tag: hf:PleIAs/Post-OCR-Correction
+  val_split: 0.05
+  max_noisy_length: 4000
+  max_clean_length: 4000
+  min_word_count: 1
+  num_proc: 4
+  debug_n: null
+
+training:
+  model_name: google/byt5-small
+  output_dir: runs/byt5-small-baseline
+  max_source_length: 256
+  max_target_length: 256
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-4
+  num_train_epochs: 3
+  max_steps: null
+  weight_decay: 0.01
+  warmup_steps: 500
+  logging_steps: 50
+  eval_steps: 500
+  save_steps: 500
+  predict_with_generate: true
+  fp16: true
+  dataloader_num_workers: 2
+  overfit_one_batch: false
+
+evaluation:
+  num_samples_for_dump: 50
+  max_eval_samples: null
+
+inference:
+  max_source_length: 256
+  max_target_length: 256

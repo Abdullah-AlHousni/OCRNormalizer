@@ -1,0 +1,28 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pth
+
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# OS files
+*.DS_Store
+Thumbs.db
+
+# Tooling
+.pytest_cache/
+.idea/
+.vscode/
+
+# Data artifacts
+data/processed/
+runs/
+
+# Hugging Face / model caches
+*.ckpt
+*.bin
+checkpoint*/
